@@ -32,7 +32,9 @@ class MainWindow(TopLevelWindow):
         option_item = menu_tables.MenuItemControl(searchDepth=1, Name=option_name)
         assert option_item.GetInvokePattern().Invoke()
 
-    def change_work_period(self, month: str | None = None) -> None:
+    def change_work_period(
+        self, month: str | None = None, year: str | None = None
+    ) -> None:
         """
         Abre 'Configuraciones -> Cambio Periodo de Trabajo' y selecciona el mes actual.
         Si se proporciona un mes, se selecciona ese mes en lugar del mes actual.
@@ -67,16 +69,16 @@ class MainWindow(TopLevelWindow):
             searchDepth=1, ClassName="ImFrame3DWndClass"
         )
 
-        cuadro_mes = panel_mes.GroupControl(searchDepth=1, ClassName="ThunderRT6Frame")
-
-        rellenar_cuadro = cuadro_mes.EditControl(searchDepth=1, AutomationId="3")
-
         targed_mounth = datetime.now().strftime("%m") if month is None else month
+        targed_year = datetime.now().strftime("%Y") if year is None else year
 
+        cuadro_mes = panel_mes.GroupControl(searchDepth=1, ClassName="ThunderRT6Frame")
+        rellenar_cuadro = cuadro_mes.EditControl(searchDepth=1, AutomationId="3")
         rellenar_cuadro.GetValuePattern().SetValue(targed_mounth)
 
         cuadro_año = cuadro_mes.EditControl(searchDepth=1, AutomationId="2")
         cuadro_año.SetFocus()
+        cuadro_año.GetValuePattern().SetValue(targed_year)
         time.sleep(0.3)
 
         SendKeys("{TAB}")

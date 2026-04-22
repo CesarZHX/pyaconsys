@@ -9,7 +9,7 @@ authors = [
 contributors = [
     {name = "soulLeo77", email = "176849955+soulLeo77@users.noreply.github.com"},
 ]
-dependencies = ["uiautomation>=2.0.29", "pydantic>=2.12.4"]
+dependencies = ["uiautomation>=2.0.29", "pydantic>=2.12.4", "numpy~=2.4", "pytesseract~=0.3", "opencv-python~=4.13"]
 requires-python = ">=3.12"
 readme = "README.md"
 license = {text = "Apache-2.0"}
